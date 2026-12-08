@@ -1,0 +1,239 @@
+{
+    "experiment": "MalCL",
+    "number_of_families": 57,
+    "number_of_tasks": 7,
+    "initial_family_count": 27,
+    "families_per_incremental_task": 5,
+    "task_order_type": "fixed",
+    "family_mapping": {
+        "xtrat": 0,
+        "installmonster": 1,
+        "zusy": 2,
+        "vtflooder": 3,
+        "zbot": 4,
+        "ramnit": 5,
+        "fareit": 6,
+        "sality": 7,
+        "adposhel": 8,
+        "emotet": 9,
+        "high": 10,
+        "sivis": 11,
+        "flystudio": 12,
+        "wapomi": 13,
+        "startsurf": 14,
+        "dealply": 15,
+        "upatre": 16,
+        "bladabindi": 17,
+        "razy": 18,
+        "filetour": 19,
+        "gandcrab": 20,
+        "wannacry": 21,
+        "lethic": 22,
+        "gamarue": 23,
+        "virlock": 24,
+        "vittalia": 25,
+        "ursnif": 26,
+        "prepscram": 27,
+        "downloadguide": 28,
+        "installcore": 29,
+        "autoit": 30,
+        "qhost": 31,
+        "dotdo": 32,
+        "nanocore": 33,
+        "gamehack": 34,
+        "tiggre": 35,
+        "chapak": 36,
+        "tinba": 37,
+        "virut": 38,
+        "vobfus": 39,
+        "delf": 40,
+        "gepys": 41,
+        "kovter": 42,
+        "agen": 43,
+        "wabot": 44,
+        "linkury": 45,
+        "triusor": 46,
+        "moderate": 47,
+        "ursu": 48,
+        "icloader": 49,
+        "ribaj": 50,
+        "istartsurf": 51,
+        "cerber": 52,
+        "spigot": 53,
+        "unruy": 54,
+        "swisyn": 55,
+        "zpevdo": 56
+    },
+    "tasks": [
+        {
+            "task_id": 0,
+            "task_name": "initial_training",
+            "families": [
+                "chapak",
+                "gamarue",
+                "istartsurf",
+                "sivis",
+                "upatre",
+                "gandcrab",
+                "cerber",
+                "swisyn",
+                "nanocore",
+                "filetour",
+                "emotet",
+                "linkury",
+                "qhost",
+                "tiggre",
+                "autoit",
+                "gepys",
+                "vtflooder",
+                "wannacry",
+                "ursu",
+                "zbot",
+                "installcore",
+                "high",
+                "virut",
+                "lethic",
+                "vobfus",
+                "virlock",
+                "xtrat"
+            ],
+            "class_ids": [
+                36,
+                23,
+                51,
+                11,
+                16,
+                20,
+                52,
+                55,
+                33,
+                19,
+                9,
+                45,
+                31,
+                35,
+                30,
+                41,
+                3,
+                21,
+                48,
+                4,
+                29,
+                10,
+                38,
+                22,
+                39,
+                24,
+                0
+            ]
+        },
+        {
+            "task_id": 1,
+            "task_name": "task_1",
+            "families": [
+                "kovter",
+                "vittalia",
+                "icloader",
+                "razy",
+                "downloadguide"
+            ],
+            "class_ids": [
+                42,
+                25,
+                49,
+                18,
+                28
+            ]
+        },
+        {
+            "task_id": 2,
+            "task_name": "task_2",
+            "families": [
+                "triusor",
+                "ursnif",
+                "flystudio",
+                "zpevdo",
+                "dotdo"
+            ],
+            "class_ids": [
+                46,
+                26,
+                12,
+                56,
+                32
+            ]
+        },
+        {
+            "task_id": 3,
+            "task_name": "task_3",
+            "families": [
+                "ribaj",
+                "wapomi",
+                "wabot",
+                "unruy",
+                "zusy"
+            ],
+            "class_ids": [
+                50,
+                13,
+                44,
+                54,
+                2
+            ]
+        },
+        {
+            "task_id": 4,
+            "task_name": "task_4",
+            "families": [
+                "prepscram",
+                "tinba",
+                "ramnit",
+                "gamehack",
+                "agen"
+            ],
+            "class_ids": [
+                27,
+                37,
+                5,
+                34,
+                43
+            ]
+        },
+        {
+            "task_id": 5,
+            "task_name": "task_5",
+            "families": [
+                "fareit",
+                "spigot",
+                "adposhel",
+                "startsurf",
+                "dealply"
+            ],
+            "class_ids": [
+                6,
+                53,
+                8,
+                14,
+                15
+            ]
+        },
+        {
+            "task_id": 6,
+            "task_name": "task_6",
+            "families": [
+                "bladabindi",
+                "moderate",
+                "installmonster",
+                "sality",
+                "delf"
+            ],
+            "class_ids": [
+                17,
+                47,
+                1,
+                7,
+                40
+            ]
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "checkpoint_epoch": 20,
+    "generated_samples": 5700,
+    "num_classes": 57,
+    "real_validation_metrics": {
+        "accuracy": 0.6553210202286719,
+        "macro_precision": 0.6203328054793595,
+        "macro_recall": 0.6551637906243107,
+        "macro_f1": 0.6200342449653838
+    },
+    "generated_sample_metrics": {
+        "accuracy": 0.317719298245614,
+        "macro_precision": 0.36276344774144026,
+        "macro_recall": 0.317719298245614,
+        "macro_f1": 0.2877729243689114
+    },
+    "real_average_confidence": 0.4919995665550232,
+    "generated_average_confidence": 0.4672794044017792
+}

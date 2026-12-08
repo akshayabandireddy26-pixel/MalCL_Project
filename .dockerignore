@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.bak
+*.prev_backup
+*.before_full_click
+.git/
+.gitignore
+.DS_Store
+*.tar.bz2
+*.zip

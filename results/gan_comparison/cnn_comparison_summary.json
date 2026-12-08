@@ -1,0 +1,30 @@
+{
+    "samples_per_class": 100,
+    "num_classes": 57,
+    "total_generated_samples": 5700,
+    "real_validation_metrics": {
+        "accuracy": 0.6553210202286719,
+        "macro_precision": 0.6203328054793595,
+        "macro_recall": 0.6551637906243107,
+        "macro_f1": 0.6200342449653838
+    },
+    "generated_metrics": {
+        "GAN_v1": {
+            "accuracy": 0.316140350877193,
+            "macro_precision": 0.361864141184072,
+            "macro_recall": 0.316140350877193,
+            "macro_f1": 0.2874986322837057
+        },
+        "GAN_v2": {
+            "accuracy": 0.30298245614035085,
+            "macro_precision": 0.3731841726649644,
+            "macro_recall": 0.30298245614035085,
+            "macro_f1": 0.2798544607449021
+        }
+    },
+    "average_confidence": {
+        "GAN_v1": 0.46432316303253174,
+        "GAN_v2": 0.4898506999015808
+    },
+    "f1_difference_v2_minus_v1": -0.00764417153880359
+}

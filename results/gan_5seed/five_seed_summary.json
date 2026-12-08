@@ -1,0 +1,71 @@
+{
+    "seeds": [
+        123,
+        456,
+        789,
+        2026,
+        3407
+    ],
+    "samples_per_class": 100,
+    "num_classes": 57,
+    "total_samples_per_gan_per_seed": 5700,
+    "real_validation_metrics": {
+        "accuracy": 0.6553210202286719,
+        "macro_precision": 0.6203328054793595,
+        "macro_recall": 0.6551637906243107,
+        "macro_f1": 0.6200342449653838
+    },
+    "overall_mean_and_std": {
+        "GAN_v1": {
+            "accuracy": {
+                "mean": 0.31775438596491223,
+                "std": 0.002805372324878514
+            },
+            "macro_precision": {
+                "mean": 0.36748102697787915,
+                "std": 0.007257031747556651
+            },
+            "macro_recall": {
+                "mean": 0.3177543859649123,
+                "std": 0.00280537232487851
+            },
+            "macro_f1": {
+                "mean": 0.28814804387610005,
+                "std": 0.004226805068877889
+            },
+            "average_confidence": {
+                "mean": 0.4684789776802063,
+                "std": 0.0034378888768929893
+            }
+        },
+        "GAN_v2": {
+            "accuracy": {
+                "mean": 0.3121754385964912,
+                "std": 0.006465810835219999
+            },
+            "macro_precision": {
+                "mean": 0.3709424258520338,
+                "std": 0.0016854193226624723
+            },
+            "macro_recall": {
+                "mean": 0.3121754385964912,
+                "std": 0.006465810835219999
+            },
+            "macro_f1": {
+                "mean": 0.28646533557092735,
+                "std": 0.0050329900990859515
+            },
+            "average_confidence": {
+                "mean": 0.4920466125011444,
+                "std": 0.001995930042384315
+            }
+        }
+    },
+    "paired_macro_f1_comparison": {
+        "mean_f1_difference_v2_minus_v1": -0.0016827083051727532,
+        "std_f1_difference": 0.008216556174647557,
+        "seeds_won_by_v2": 3,
+        "seeds_won_by_v1": 2,
+        "ties": 0
+    }
+}

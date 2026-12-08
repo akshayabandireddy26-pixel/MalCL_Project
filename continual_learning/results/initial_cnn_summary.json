@@ -1,0 +1,9 @@
+{
+    "training_families": 27,
+    "training_samples": 21558,
+    "validation_samples": 5390,
+    "best_validation_macro_f1": 0.6773721167873977,
+    "best_checkpoint": "/Users/akshayareddybandi/MalCL_Project/continual_learning/models/initial_cnn_best.pth",
+    "epochs": 30,
+    "seed": 42
+}

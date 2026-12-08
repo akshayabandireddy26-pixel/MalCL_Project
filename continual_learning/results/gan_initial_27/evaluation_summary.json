@@ -1,0 +1,27 @@
+{
+    "device": "mps",
+    "families": 27,
+    "generated_samples": 2700,
+    "all_generated_values_finite": true,
+    "real_validation_metrics": {
+        "accuracy": 0.7068645640074211,
+        "macro_precision": 0.6641911698431797,
+        "macro_recall": 0.7071345029239767,
+        "macro_f1": 0.6773721167873977
+    },
+    "generated_sample_metrics": {
+        "accuracy": 0.22481481481481483,
+        "macro_precision": 0.24058547605160704,
+        "macro_recall": 0.2248148148148148,
+        "macro_f1": 0.16165188727223945
+    },
+    "distribution_metrics": {
+        "real_mean": 0.0010581399546936154,
+        "generated_mean": 0.0007030557608231902,
+        "mean_absolute_feature_mean_difference": 0.03592763468623161,
+        "real_average_feature_std": 0.97270667552948,
+        "generated_average_feature_std": 0.6430431008338928,
+        "mean_absolute_feature_std_difference": 0.36816519498825073,
+        "diversity_ratio": 0.6610863208770752
+    }
+}

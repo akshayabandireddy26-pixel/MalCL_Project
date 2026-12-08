@@ -1,0 +1,162 @@
+[
+    {
+        "epoch": 1,
+        "generator_loss": 5.653060706311338,
+        "critic_loss": -20.986340779373904,
+        "gradient_penalty": 0.6209589799905432,
+        "feature_matching_loss": 9.850629014979628,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 2,
+        "generator_loss": 2.9415440022105903,
+        "critic_loss": -23.123644098093813,
+        "gradient_penalty": 0.6918522847370363,
+        "feature_matching_loss": 8.405834640583523,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 3,
+        "generator_loss": -0.9602212590231023,
+        "critic_loss": -23.67948652813692,
+        "gradient_penalty": 0.7635301626064408,
+        "feature_matching_loss": 7.013011097572219,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 4,
+        "generator_loss": 2.398027686333992,
+        "critic_loss": -26.339934669637906,
+        "gradient_penalty": 0.9220928601255999,
+        "feature_matching_loss": 8.078213088613161,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 5,
+        "generator_loss": 8.552203366454219,
+        "critic_loss": -27.738552399756202,
+        "gradient_penalty": 1.025407048402258,
+        "feature_matching_loss": 10.598756597411464,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 6,
+        "generator_loss": 9.14088777085425,
+        "critic_loss": -27.807280088254544,
+        "gradient_penalty": 1.0349078321121108,
+        "feature_matching_loss": 10.037508200927519,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 7,
+        "generator_loss": 10.745543819078257,
+        "critic_loss": -26.50256599820276,
+        "gradient_penalty": 0.9540585598475496,
+        "feature_matching_loss": 10.141449332573044,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 8,
+        "generator_loss": 13.908855884175905,
+        "critic_loss": -26.179935263691934,
+        "gradient_penalty": 0.9282262666684361,
+        "feature_matching_loss": 9.827809595054305,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 9,
+        "generator_loss": 15.047275462620695,
+        "critic_loss": -25.730865702382836,
+        "gradient_penalty": 0.9048973240762809,
+        "feature_matching_loss": 9.983905261671039,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 10,
+        "generator_loss": 16.116311564915616,
+        "critic_loss": -25.40654092976745,
+        "gradient_penalty": 0.8928291966657683,
+        "feature_matching_loss": 9.732109402938628,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 11,
+        "generator_loss": 18.319339261928075,
+        "critic_loss": -25.197317192364185,
+        "gradient_penalty": 0.8841805503961626,
+        "feature_matching_loss": 10.792574237769758,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 12,
+        "generator_loss": 18.222448930606035,
+        "critic_loss": -25.155781903513162,
+        "gradient_penalty": 0.888404923929295,
+        "feature_matching_loss": 10.519524791878714,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 13,
+        "generator_loss": 19.96291255279326,
+        "critic_loss": -24.808406629248964,
+        "gradient_penalty": 0.8686197986065501,
+        "feature_matching_loss": 11.12731805586479,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 14,
+        "generator_loss": 21.461878481045574,
+        "critic_loss": -24.6456706552998,
+        "gradient_penalty": 0.8586720620802311,
+        "feature_matching_loss": 12.318367998364945,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 15,
+        "generator_loss": 21.02422275140252,
+        "critic_loss": -24.461667086820647,
+        "gradient_penalty": 0.8535574266608332,
+        "feature_matching_loss": 10.753078898577623,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 16,
+        "generator_loss": 22.63839086613185,
+        "critic_loss": -24.204242397362076,
+        "gradient_penalty": 0.8413270488031593,
+        "feature_matching_loss": 11.849395734491482,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 17,
+        "generator_loss": 23.50050060379673,
+        "critic_loss": -23.95333667898402,
+        "gradient_penalty": 0.8316479824518374,
+        "feature_matching_loss": 11.96017981582964,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 18,
+        "generator_loss": 23.598402512241417,
+        "critic_loss": -23.89711651152848,
+        "gradient_penalty": 0.8250215113442828,
+        "feature_matching_loss": 11.969029980646052,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 19,
+        "generator_loss": 24.48384802643682,
+        "critic_loss": -23.507595230604,
+        "gradient_penalty": 0.8066457375114513,
+        "feature_matching_loss": 12.687051347275855,
+        "lambda_fm": 1.0
+    },
+    {
+        "epoch": 20,
+        "generator_loss": 24.909068892035688,
+        "critic_loss": -23.30075566824613,
+        "gradient_penalty": 0.7973513738370277,
+        "feature_matching_loss": 12.555624746940506,
+        "lambda_fm": 1.0
+    }
+]

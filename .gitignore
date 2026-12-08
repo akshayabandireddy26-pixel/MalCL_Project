@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.bak
+*.prev_backup
+*.before_full_click
+.DS_Store
+*.tar.bz2
+*.zip
+data/
+models/
+continual_learning/models/
+continual_learning/data/
