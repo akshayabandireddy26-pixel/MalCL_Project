@@ -19,7 +19,12 @@ for alias, replacement_type in {
 
 import torch
 import joblib
-import ember
+try:
+    import ember
+    EMBER_AVAILABLE = True
+except ImportError:
+    ember = None
+    EMBER_AVAILABLE = False
 import lief
 
 # Compatibility with newer LIEF versions used by this environment.
