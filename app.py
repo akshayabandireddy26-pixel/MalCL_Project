@@ -59,9 +59,7 @@ CNN_CHECKPOINTS = [
 ]
 
 GAN_CHECKPOINTS = [
-    "models/gan/gan_final.pth",
     "models/gan_v2/gan_v2_final.pth",
-    "continual_learning/models/gan_initial_27/gan_initial_27_final.pth",
     "continual_learning/models/task6_gan_replay_best.pth",
 ]
 
@@ -243,6 +241,7 @@ gan_ready = any(exists(p) for p in GAN_CHECKPOINTS) or len(incremental_gan_files
 task1_ready = (
     exists("continual_learning/models/task1_no_replay_best.pth")
     or exists("continual_learning/models/task1_gan_replay_best.pth")
+    or exists("continual_learning/models/task6_gan_replay_best.pth")
 )
 
 if tasks_2_to_6_df is not None and not tasks_2_to_6_df.empty and "task" in tasks_2_to_6_df.columns:
@@ -811,11 +810,11 @@ elif page == "🔬 Feature Matching":
 elif page == "🔁 Generative Replay":
     heading("Generative Replay", "Replaying previously learned malware families")
 
-    replay_path = "continual_learning/models/task1_gan_replay_best.pth"
+    replay_path = "continual_learning/models/task6_gan_replay_best.pth"
     if exists(replay_path):
-        st.success("Task 1 GAN-replay checkpoint detected.")
+        st.success("GAN-replay checkpoint detected (`continual_learning/models/task6_gan_replay_best.pth`).")
     else:
-        st.warning("Task 1 GAN-replay checkpoint not found.")
+        st.warning("GAN-replay checkpoint not found.")
 
     c1, c2, c3 = st.columns(3)
     c1.metric("Old Families", "27")
