@@ -25,7 +25,12 @@ try:
 except ImportError:
     ember = None
     EMBER_AVAILABLE = False
-import lief
+try:
+    import lief
+    LIEF_AVAILABLE = True
+except ImportError:
+    lief = None
+    LIEF_AVAILABLE = False
 
 # Compatibility with newer LIEF versions used by this environment.
 for error_name in (
