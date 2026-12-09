@@ -5,6 +5,3 @@ matplotlib
 torch
 joblib
 gdown
-scikit-learn
-lief
-ember
