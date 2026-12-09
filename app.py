@@ -1,6 +1,8 @@
 import streamlit as st
 from pathlib import Path
 import json
+import os
+import gdown
 import pandas as pd
 import matplotlib.pyplot as plt
 from login import render_login
@@ -14,11 +16,14 @@ st.set_page_config(
 
 ROOT = Path(__file__).parent
 
+
 def project_path(path):
     return ROOT / path
 
+
 def exists(path):
     return project_path(path).exists()
+
 
 def load_json(path):
     try:
@@ -27,11 +32,13 @@ def load_json(path):
     except Exception:
         return {}
 
+
 def load_csv(path):
     try:
         return pd.read_csv(project_path(path))
     except Exception:
         return None
+
 
 DATA_FILES = {
     "Training features": "data/processed/X_train.npy",
@@ -40,8 +47,14 @@ DATA_FILES = {
     "Test labels": "data/processed/y_test.npy",
 }
 
+TEST_DATA_FILES = {
+    "Test features": "data/processed/X_test.npy",
+    "Test labels": "data/processed/y_test.npy",
+}
+
 CNN_CHECKPOINTS = [
     "models/cnn_best.pth",
+    "models/binary_cnn_best.pth",
     "continual_learning/models/initial_cnn_best.pth",
 ]
 
@@ -49,7 +62,53 @@ GAN_CHECKPOINTS = [
     "models/gan/gan_final.pth",
     "models/gan_v2/gan_v2_final.pth",
     "continual_learning/models/gan_initial_27/gan_initial_27_final.pth",
+    "continual_learning/models/task6_gan_replay_best.pth",
 ]
+
+DRIVE_ARTIFACTS = {
+    "data/processed/X_test.npy": "x_test",
+    "data/processed/y_test.npy": "y_test",
+    "data/processed/family_mapping.json": "family_mapping",
+    "data/processed/selected_families.txt": "selected_families",
+    "models/cnn_best.pth": "cnn_best",
+    "models/scaler.pkl": "scaler",
+    "models/binary_cnn_best.pth": "binary_cnn_best",
+    "models/binary_scaler.pkl": "binary_scaler",
+    "models/gan_v2/gan_v2_final.pth": "gan_v2_final",
+    "continual_learning/models/initial_cnn_best.pth": "initial_cnn_best",
+    "continual_learning/models/task6_gan_replay_best.pth": "task6_gan_replay_best",
+    "continual_learning/models/continual_scaler.pkl": "continual_scaler",
+    "continual_learning/data/y_val.npy": "y_val",
+}
+
+
+@st.cache_resource(show_spinner="Downloading model and dataset artifacts...")
+def ensure_drive_artifacts():
+    if "gdrive" not in st.secrets:
+        return
+
+    secret_map = st.secrets["gdrive"]
+    for rel_path, secret_key in DRIVE_ARTIFACTS.items():
+        file_id = str(secret_map.get(secret_key, "")).strip()
+        if not file_id:
+            continue
+
+        target = project_path(rel_path)
+        if target.exists() and target.stat().st_size > 0:
+            continue
+
+        target.parent.mkdir(parents=True, exist_ok=True)
+        out = gdown.download(id=file_id, output=str(target), quiet=True)
+        if not out or not target.exists() or target.stat().st_size == 0:
+            if target.exists():
+                target.unlink()
+            st.warning(
+                f"Failed to download `{rel_path}` (secret key: `{secret_key}`). "
+                "Verify the Google Drive file ID and sharing permissions ('Anyone with the link')."
+            )
+
+
+ensure_drive_artifacts()
 
 INCREMENTAL_GAN_DIR = project_path("continual_learning/models/incremental_gans")
 TASKS_2_TO_6_CSV = "continual_learning/results/tasks_2_to_6/task_comparison.csv"
@@ -175,7 +234,9 @@ incremental_gan_files = (
     else []
 )
 
-dataset_ready = all(exists(p) for p in DATA_FILES.values())
+full_dataset_ready = all(exists(p) for p in DATA_FILES.values())
+test_dataset_ready = all(exists(p) for p in TEST_DATA_FILES.values())
+dataset_ready = full_dataset_ready or test_dataset_ready
 cnn_ready = any(exists(p) for p in CNN_CHECKPOINTS)
 gan_ready = any(exists(p) for p in GAN_CHECKPOINTS) or len(incremental_gan_files) > 0
 
@@ -192,6 +253,7 @@ elif task1_ready:
 else:
     tasks_status = "0 / 6"
 
+
 def heading(title, subtitle=None):
     st.markdown(f'<div class="main-title">{title}</div>',
                 unsafe_allow_html=True)
@@ -199,6 +261,7 @@ def heading(title, subtitle=None):
         st.markdown(f'<div class="sub-title">{subtitle}</div>',
                     unsafe_allow_html=True)
     st.write("")
+
 
 def render_tasks_2_to_6_block(df):
     st.divider()
@@ -248,6 +311,7 @@ def render_tasks_2_to_6_block(df):
         st.dataframe(df, use_container_width=True, hide_index=True)
     else:
         st.info("Tasks 2–6 comparison CSV not found yet.")
+
 
 # Dashboard
 if page == "🏠 Dashboard":
@@ -316,9 +380,10 @@ elif page == "📁 Dataset Management":
     test_x_path = project_path("data/processed/X_test.npy")
     test_y_path = project_path("data/processed/y_test.npy")
 
-    paths = [train_x_path, train_y_path, test_x_path, test_y_path]
+    has_train = train_x_path.exists() and train_y_path.exists()
+    has_test = test_x_path.exists() and test_y_path.exists()
 
-    if all(p.exists() for p in paths):
+    if has_train and has_test:
         X_train = np.load(train_x_path, mmap_mode="r")
         y_train = np.load(train_y_path, mmap_mode="r")
         X_test = np.load(test_x_path, mmap_mode="r")
@@ -420,8 +485,38 @@ elif page == "📁 Dataset Management":
             "among the 8,443 test samples."
         )
 
+    elif has_test:
+        X_test = np.load(test_x_path, mmap_mode="r")
+        y_test = np.load(test_y_path, mmap_mode="r")
+        test_classes, test_counts = np.unique(y_test, return_counts=True)
+
+        st.info(
+            "Test dataset files verified (`X_train.npy` / `y_train.npy` are offloaded "
+            "to keep runtime memory within limits)."
+        )
+
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Testing Samples", f"{len(y_test):,}")
+        c2.metric("Features per Sample", f"{X_test.shape[1]:,}")
+        c3.metric("Test Classes", len(test_classes))
+
+        dimension_data = pd.DataFrame({
+            "Dataset": ["Testing"],
+            "Feature Shape": [str(X_test.shape)],
+            "Label Shape": [str(y_test.shape)],
+            "Feature Type": [str(X_test.dtype)],
+            "Label Type": [str(y_test.dtype)],
+        })
+        st.dataframe(dimension_data, use_container_width=True, hide_index=True)
+
+        distribution = pd.DataFrame({
+            "Class": test_classes,
+            "Testing Samples": test_counts,
+        })
+        st.bar_chart(distribution.set_index("Class"), use_container_width=True)
+
     else:
-        st.error("One or more processed dataset files are missing.")
+        st.error("Test dataset files (`X_test.npy` and `y_test.npy`) are missing.")
 
     st.divider()
     st.markdown("### Processed Dataset Files")
