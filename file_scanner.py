@@ -289,7 +289,7 @@ def render_file_scanner():
 
         submitted = st.form_submit_button(
             "🔍 Scan File",
-            use_container_width=True
+            width="stretch"
         )
 
     if submitted:
