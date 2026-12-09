@@ -394,6 +394,23 @@ def render_file_scanner():
                 st.code(traceback.format_exc())
 
     st.divider()
+    st.divider()
+
+    with st.expander("About PE Scanning: Cloud vs. Localhost"):
+        st.markdown(
+            """
+            - **Why cloud skips live PE extraction:** Streamlit Community Cloud runs on Python 3.14 with strict memory limits and without `ember` / `lief` / `scikit-learn` installed, so live PE feature extraction is skipped on the cloud build to keep the app stable.
+            - **How local scanning works:** Running `streamlit run app.py` locally with `ember`, `lief`, and `scikit-learn` extracts **2,381** PE features, scales them with `binary_scaler.pkl`, and runs `MalwareCNN` inference.
+            """
+        )
+        local_proof = Path(__file__).parent / "assets" / "localhost_jcmd_benign.png"
+        if local_proof.exists():
+            st.image(
+                str(local_proof),
+                caption="Localhost scan result for jcmd.exe (0.02 MB): LIKELY BENIGN (89.52%, 2381 features)",
+                width="stretch",
+            )
+
     st.caption(
         "Uploaded files are processed in memory by this scanner and are "
         "not executed. Avoid uploading confidential or sensitive files."
