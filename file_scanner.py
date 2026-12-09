@@ -174,6 +174,8 @@ def scan_file(file_bytes):
         raise ValueError(message)
 
     extractor = load_ember_extractor()
+    if extractor is None:
+        st.stop()
     model, scaler = load_binary_model()
 
     # Extract raw EMBER features first.
