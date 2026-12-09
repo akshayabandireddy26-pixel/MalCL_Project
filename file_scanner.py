@@ -142,7 +142,6 @@ def load_ember_extractor():
     if ember is None:
         st.warning(
             "Live EMBER feature extraction (`ember.PEFeatureExtractor`) is not enabled in this "
-            st.stop()
             "Streamlit Community Cloud deployment to stay within the runtime memory limit. "
             "Run `file_scanner.py` locally with `ember` and `lief` installed to scan PE binaries."
         )
