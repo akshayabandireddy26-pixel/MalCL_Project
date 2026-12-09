@@ -29,7 +29,7 @@ try:
     import lief
     LIEF_AVAILABLE = True
 except ImportError:
-    lief = None
+    lief = types.SimpleNamespace()
     LIEF_AVAILABLE = False
 
 # Compatibility with newer LIEF versions used by this environment.
